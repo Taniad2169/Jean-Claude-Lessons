@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Jean-Claude Language Studio | Quiz Portugais Brésilien</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#14395d;--navy2:#0a1e2c;--teal:#5bd1e3;--teal2:#3abcce;--teal3:#87c7e0;--gold:#f0c040;--green:#22c55e;--red:#ef4444;--white:#fff;}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,#0a1e2c 0%,#14395d 60%,#0d2e48 100%);min-height:100vh;color:var(--white);padding:20px 12px 60px}
+.hdr{text-align:center;margin-bottom:22px;padding:0 8px}
+.hdr-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);background:rgba(91,209,227,0.1);border:1px solid rgba(91,209,227,0.3);border-radius:20px;padding:5px 16px;margin-bottom:12px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:clamp(22px,6vw,38px);font-weight:900;color:var(--white);margin-bottom:6px}
+.hdr h1 span{color:var(--teal)}
+.hdr p{font-size:13px;color:var(--teal3);max-width:420px;margin:0 auto;line-height:1.6}
+.prof-tag{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(91,209,227,0.2);border-radius:12px;padding:10px 20px;max-width:400px;margin-left:auto;margin-right:auto}
+.prof-tag .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--teal);flex-shrink:0}
+.prof-tag .info strong{display:block;font-size:13px;color:var(--white);font-weight:700}
+.prof-tag .info span{font-size:11px;color:var(--teal3)}
+.mode-toggle-bar{display:flex;justify-content:center;gap:0;margin-bottom:22px;max-width:640px;margin-left:auto;margin-right:auto;background:rgba(0,0,0,0.2);border:1.5px solid rgba(91,209,227,0.25);border-radius:14px;padding:4px}
+.mode-btn{flex:1;padding:10px 6px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:var(--teal3);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.mode-btn:hover:not(.active){background:rgba(91,209,227,0.08);color:var(--white)}
+.mode-btn.active{background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy2)}
+.prog-wrap{max-width:640px;margin:0 auto 18px;padding:0 4px}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.prog-top .ql{font-size:13px;color:var(--teal3);font-weight:600}
+.prog-top .sl{font-size:13px;font-weight:700;color:var(--gold)}
+.prog-bg{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .4s}
+.quiz-wrap{max-width:640px;margin:0 auto}
+.q-card{background:rgba(255,255,255,0.05);border:1px solid rgba(91,209,227,0.2);border-radius:20px;padding:24px 20px}
+.q-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.q-french{font-size:24px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:18px;line-height:1.4;color:var(--gold)}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.opt-btn{display:flex;align-items:center;gap:12px;padding:13px 16px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(91,209,227,0.2);border-radius:13px;cursor:pointer;text-align:left;color:var(--white);font-weight:600;width:100%;transition:all .2s}
+.opt-btn:hover:not(:disabled){background:rgba(91,209,227,0.15);border-color:var(--teal);transform:translateX(3px)}
+.opt-btn:disabled{cursor:default;opacity:0.8}
+.opt-btn.correct{background:rgba(34,197,94,0.2);border-color:var(--green)}
+.opt-btn.wrong{background:rgba(239,68,68,0.15);border-color:var(--red)}
+.opt-btn.reveal-c{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.5)}
+.fb-box{display:none;padding:13px 16px;border-radius:12px;margin-bottom:14px;line-height:1.5}
+.fb-box.correct{background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.4);color:#86efac}
+.fb-box.wrong{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);color:#fca5a5}
+.fb-note{color:rgba(255,255,255,0.7);font-size:12px;font-weight:400;margin-top:5px}
+.btn-next{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy2);font-weight:700;border:none;border-radius:12px;cursor:pointer;display:none;margin-top:8px}
+.btn-next.show{display:flex;align-items:center;justify-content:center;gap:8px}
+.results{max-width:640px;margin:0 auto}
+.res-card{background:rgba(255,255,255,0.05);border:1px solid rgba(91,209,227,0.25);border-radius:20px;padding:30px 20px;text-align:center;margin-bottom:14px}
+.res-emoji{font-size:50px;margin-bottom:12px}
+.res-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;margin-bottom:8px}
+.res-score{font-size:50px;font-weight:900;color:var(--teal)}
+.res-score span{font-size:17px;color:var(--teal3);font-weight:600}
+.res-msg{font-size:13px;color:var(--teal3);margin:10px auto 20px}
+.rbtn{padding:11px 20px;font-size:13px;font-weight:700;border-radius:11px;cursor:pointer;margin:5px}
+.rbtn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy2);border:none}
+.rbtn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.rbtn-teal:hover,.rbtn-outline:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(91,209,227,0.3)}
+.review-sec{max-width:640px;margin:0 auto}
+.rev-item{background:rgba(255,255,255,0.04);border:1px solid rgba(91,209,227,0.12);border-radius:13px;padding:13px 15px;margin-bottom:9px}
+.rev-item.rv-ok{border-left:4px solid var(--green)}
+.rev-item.rv-no{border-left:4px solid var(--red)}
+
+/* LESSONS STYLES */
+.lessons-wrap{max-width:640px;margin:0 auto}
+.lesson-card{background:rgba(255,255,255,0.05);border:1px solid rgba(91,209,227,0.2);border-radius:20px;padding:20px;margin-bottom:16px}
+.lesson-card h3{color:var(--gold);font-size:18px;margin-bottom:12px;font-family:'Playfair Display',serif;border-bottom:1px solid rgba(91,209,227,0.3);padding-bottom:8px}
+.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);gap:15px;flex-wrap:wrap}
+.lesson-french{font-size:16px;font-weight:600;color:var(--white);flex:1;min-width:150px}
+.lesson-portuguese{font-size:16px;color:var(--teal);font-weight:500;flex:1;min-width:150px}
+.lesson-note{font-size:11px;color:var(--teal3);font-style:italic;margin-top:4px;width:100%}
+.lesson-header{display:flex;gap:15px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(91,209,227,0.2);font-size:12px;font-weight:700;text-transform:uppercase}
+.lesson-header .fr-header{color:var(--gold);flex:1}
+.lesson-header .pt-header{color:var(--teal);flex:1}
+.numbers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
+.number-item{background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;text-align:center}
+.number-item .num{font-weight:700;color:var(--gold);font-size:14px}
+.number-item .pt{color:var(--teal);font-size:13px}
+.add-wrap{max-width:640px;margin:18px auto 0}
+.add-toggle{width:100%;padding:12px;background:transparent;color:var(--teal3);font-size:13px;font-weight:600;border:1.5px dashed rgba(91,209,227,0.3);border-radius:12px;cursor:pointer}
+.add-panel{display:none;background:rgba(255,255,255,0.04);border-radius:14px;padding:16px;margin-top:10px}
+.add-panel.open{display:block}
+.add-field{width:100%;padding:9px 12px;background:rgba(0,0,0,0.2);border:1.5px solid rgba(91,209,227,0.22);border-radius:9px;color:#fff;margin-bottom:8px;font-family:'DM Sans',sans-serif}
+.add-field::placeholder{color:rgba(255,255,255,0.3)}
+.btn-add{padding:10px 20px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy2);font-weight:700;border:none;border-radius:9px;cursor:pointer;width:100%}
+
+/* API Translator with SMOOTH SLIDE ANIMATION */
+.api-translate-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy2);font-weight:700;border:none;border-radius:12px;cursor:pointer;margin-top:10px;transition:transform 0.2s, box-shadow 0.2s}
+.api-translate-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,209,227,0.3)}
+.api-translate-btn:active{transform:translateY(0)}
+.api-result-box{background:rgba(0,0,0,0.2);padding:15px;border-radius:12px;margin-top:15px;overflow:hidden}
+.api-result-box .result-content{transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+.api-result-box .result-content.slide-in{animation:slideUpFade 0.5s ease-out forwards}
+@keyframes slideUpFade{
+  0%{opacity:0;transform:translateY(20px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes slideDownFade{
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-20px)}
+}
+.translation-text{color:white;font-size:16px;line-height:1.5;word-break:break-word}
+.translation-placeholder{color:rgba(255,255,255,0.35);font-style:italic}
+.loading-text{color:var(--teal3);display:flex;align-items:center;gap:8px}
+.loading-text::after{content:'';width:16px;height:16px;border:2px solid var(--teal3);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hidden{display:none!important}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(91,209,227,0.3),transparent);margin:22px 0}
+.footer-note{text-align:center;font-size:11px;color:rgba(91,209,227,0.4)}
+.lang-note{background:rgba(91,209,227,0.15);padding:8px 16px;border-radius:30px;font-size:13px;color:var(--teal);font-weight:600;text-align:center;margin-bottom:15px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-badge">🇧🇷 Apprenez le Portugais Brésilien</div>
+  <h1>Jean-Claude <span>Language</span> Studio</h1>
+  <p>Pour les francophones qui apprennent le portugais brésilien • Phrases • Nombres 1–100</p>
+  <div class="prof-tag">
+    <div class="av">👩🏽‍🎓</div>
+    <div class="info"><strong>Professeure Sophie</strong><span>🇫🇷 Français → 🇧🇷 Português Brasileiro</span></div>
+  </div>
+</div>
+
+<div class="lang-note">
+  📚 ÉTUDIEZ d'abord les leçons, puis TESTEZ vos connaissances avec le quiz !
+</div>
+
+<div class="mode-toggle-bar">
+  <button class="mode-btn active" id="modeLessonsBtn">📖 Leçons</button>
+  <button class="mode-btn" id="modeQuizBtn">📝 Quiz Portugais</button>
+  <button class="mode-btn" id="modeApiBtn">🌐 Traducteur IA</button>
+</div>
+
+<!-- LESSONS SECTION -->
+<div id="lessonsSection">
+  <div class="lessons-wrap">
+    <div class="lesson-card">
+      <h3>📚 Phrases du quotidien</h3>
+      <div class="lesson-header">
+        <div class="fr-header">🇫🇷 FRANÇAIS</div>
+        <div class="pt-header">🇧🇷 PORTUGUÊS (Brésilien)</div>
+      </div>
+      <div id="phrasesLessonsList"></div>
+    </div>
+    
+    <div class="lesson-card">
+      <h3>🔢 Nombres 1 à 100</h3>
+      <div class="numbers-grid" id="numbersLessonsList"></div>
+    </div>
+    
+    <div class="lesson-card">
+      <h3>💡 Notes du professeur</h3>
+      <div id="notesList" style="color:var(--teal3);font-size:14px;line-height:1.6"></div>
+    </div>
+  </div>
+  
+  <div class="add-wrap">
+    <button class="add-toggle" id="addToggleBtn">➕ Ajouter votre propre leçon</button>
+    <div class="add-panel" id="addPanel">
+      <input class="add-field" id="newFrench" placeholder="Phrase en français">
+      <input class="add-field" id="newCorrect" placeholder="Traduction en portugais (séparez par | pour alternatives)">
+      <input class="add-field" id="newNote" placeholder="Note explicative (optionnel)">
+      <button class="btn-add" id="addLessonBtn">➕ Ajouter à la leçon</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div id="quizSection" class="hidden">
+  <div class="prog-wrap" id="progWrap">
+    <div class="prog-top"><span class="ql" id="qLabel">Question 1 sur 10</span><span class="sl" id="scoreLive">✓ 0 ✗ 0</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="q-card">
+      <div class="q-num" id="qNum">Question 01</div>
+      <div class="q-french" id="qFrench">Chargement...</div>
+      <div class="options" id="optsWrap"></div>
+      <div class="fb-box" id="fbBox"></div>
+      <button class="btn-next" id="btnNext">Suivant →</button>
+    </div>
+  </div>
+  <div class="results hidden" id="resultsWrap">
+    <div class="res-card">
+      <div class="res-emoji" id="resEmoji">🎉</div>
+      <div class="res-title" id="resTitle">Félicitations !</div>
+      <div class="res-score" id="resScore">0<span>/10</span></div>
+      <div class="res-msg" id="resMsg"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="rbtn rbtn-outline" id="reviewBtn">📖 Revoir le quiz</button>
+        <button class="rbtn rbtn-teal" id="moreQuestionsBtn">✨ Plus de questions</button>
+        <button class="rbtn rbtn-outline" id="retakeBtn">🔄 Recommencer</button>
+      </div>
+    </div>
+  </div>
+  <div class="review-sec hidden" id="reviewWrap">
+    <div style="font-weight:700;text-align:center;margin-bottom:14px">📘 Révision du quiz — Portugais Brésilien</div>
+    <div id="reviewList"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+      <button class="rbtn rbtn-outline" id="backToResultsBtn">← Retour</button>
+      <button class="rbtn rbtn-teal" id="moreFromReviewBtn">Plus de questions</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI TRANSLATOR SECTION with SMOOTH SLIDE -->
+<div id="apiSection" class="hidden">
+  <div class="quiz-wrap">
+    <div class="q-card">
+      <div style="margin-bottom:15px;font-weight:700">🌐 Traducteur IA — Français ↔ Portugais</div>
+      <div class="options" style="gap:12px">
+        <textarea id="apiInputText" rows="3" style="width:100%;padding:12px;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(91,209,227,0.3);color:white;font-size:14px;font-family:'DM Sans',sans-serif" placeholder="Tapez du texte en français ou en portugais..."></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <select id="apiFromLang" style="flex:1;padding:10px;border-radius:10px;background:rgba(0,0,0,0.3);color:white;border:1px solid rgba(91,209,227,0.3)">
+            <option value="fr">Français 🇫🇷</option>
+            <option value="pt">Portugais Brésilien 🇧🇷</option>
+            <option value="en">Anglais 🇺🇸</option>
+            <option value="es">Espagnol 🇪🇸</option>
+            <option value="it">Italien 🇮🇹</option>
+            <option value="de">Allemand 🇩🇪</option>
+          </select>
+          <button id="apiSwapBtn" style="padding:10px 15px;border-radius:10px;background:rgba(91,209,227,0.2);color:var(--teal);border:none;cursor:pointer;font-size:18px;transition:all 0.2s">⇄</button>
+          <select id="apiToLang" style="flex:1;padding:10px;border-radius:10px;background:rgba(0,0,0,0.3);color:white;border:1px solid rgba(91,209,227,0.3)">
+            <option value="pt">Portugais Brésilien 🇧🇷</option>
+            <option value="fr">Français 🇫🇷</option>
+            <option value="en">Anglais 🇺🇸</option>
+            <option value="es">Espagnol 🇪🇸</option>
+            <option value="it">Italien 🇮🇹</option>
+            <option value="de">Allemand 🇩🇪</option>
+          </select>
+        </div>
+        <button class="api-translate-btn" id="apiTranslateBtn">🌐 Traduire</button>
+        <div class="api-result-box">
+          <div style="font-size:12px;color:var(--teal);margin-bottom:8px">Traduction :</div>
+          <div id="apiResultContainer" style="min-height:70px">
+            <div id="apiResultText" class="translation-placeholder">La traduction apparaîtra ici avec une animation fluide...</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--teal3);text-align:center;margin-top:10px">💡 Traduction gratuite - les résultats glissent doucement</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="footer-note">🇫🇷 1️⃣ ÉTUDIEZ les leçons → 2️⃣ TESTEZ vos connaissances avec le quiz !</div>
+
+<script>
+'use strict';
+
+// NUMBERS 1-100 in Brazilian Portuguese
+const NUMBERS_PT = {
+  1:"um",2:"dois",3:"três",4:"quatro",5:"cinco",6:"seis",7:"sete",8:"oito",9:"nove",10:"dez",
+  11:"onze",12:"doze",13:"treze",14:"catorze",15:"quinze",16:"dezesseis",17:"dezessete",18:"dezoito",19:"dezenove",20:"vinte",
+  21:"vinte e um",22:"vinte e dois",23:"vinte e três",24:"vinte e quatro",25:"vinte e cinco",
+  30:"trinta",31:"trinta e um",32:"trinta e dois",33:"trinta e três",34:"trinta e quatro",35:"trinta e cinco",
+  40:"quarenta",41:"quarenta e um",42:"quarenta e dois",43:"quarenta e três",44:"quarenta e quatro",45:"quarenta e cinco",
+  50:"cinquenta",51:"cinquenta e um",52:"cinquenta e dois",53:"cinquenta e três",54:"cinquenta e quatro",55:"cinquenta e cinco",
+  60:"sessenta",61:"sessenta e um",62:"sessenta e dois",63:"sessenta e três",64:"sessenta e quatro",65:"sessenta e cinco",
+  70:"setenta",71:"setenta e um",72:"setenta e dois",73:"setenta e três",74:"setenta e quatro",75:"setenta e cinco",
+  80:"oitenta",81:"oitenta e um",82:"oitenta e dois",83:"oitenta e três",84:"oitenta e quatro",85:"oitenta e cinco",
+  90:"noventa",91:"noventa e um",92:"noventa e dois",93:"noventa e três",94:"noventa e quatro",95:"noventa e cinco",
+  100:"cem"
+};
+
+// ======================== MASTER LESSON DATA ========================
+const MASTER_LESSONS = [
+  {fr:"Je m'appelle Sophie.", pt:["Meu nome é Sophie", "Eu me chamo Sophie"], note:"Au Brésil, on dit 'Meu nome é...' ou 'Eu me chamo...'. Les deux sont naturels."},
+  {fr:"Tu as quel âge ?", pt:["Quantos anos você tem?"], note:"Les Brésiliens utilisent 'ter' (avoir) pour l'âge."},
+  {fr:"J'ai faim.", pt:["Estou com fome"], note:"'Estou com fome' = j'ai faim. À l'oral, on dit souvent 'Tô com fome'."},
+  {fr:"Tu me manques.", pt:["Estou com saudade de você"], note:"'Saudade' est un mot unique au Brésil — un manque émotionnel profond."},
+  {fr:"Je t'aime.", pt:["Eu te amo"], note:"'Eu te amo' pour l'amour romantique. À l'oral, on dit souvent 'Te amo'."},
+  {fr:"Où es-tu ?", pt:["Onde você está?"], note:"'Onde você está?' est standard. À l'oral, on dit 'Cadê você?' ou 'Onde você tá?'."},
+  {fr:"Bonjour !", pt:["Bom dia!"], note:"'Bom dia' utilisé jusqu'à midi."},
+  {fr:"Merci !", pt:["Obrigado", "Obrigada"], note:"'Obrigado' pour un homme, 'Obrigada' pour une femme. À l'oral, on dit aussi 'Valeu!' (familier)."},
+  {fr:"Comment ça va ?", pt:["Como você está?"], note:"'Como você está?' est standard. On dit aussi 'Tudo bem?' ou 'Beleza?' (familier)."},
+  {fr:"Où sont les toilettes ?", pt:["Onde fica o banheiro?"], note:"'Banheiro' = toilettes au Brésil."},
+  {fr:"Je suis content(e).", pt:["Estou feliz"], note:"'Estou feliz' = je suis content. À l'oral, on dit 'Tô feliz'."},
+  {fr:"Comment tu t'appelles ?", pt:["Qual é o seu nome?"], note:"'Qual é o seu nome?' est plus courant au Brésil."},
+  {fr:"Je suis fatigué(e).", pt:["Estou cansado", "Estou cansada"], note:"'Estou cansado' pour un homme, 'Estou cansada' pour une femme. À l'oral, on dit 'Tô cansado/a'."},
+  {fr:"On y va !", pt:["Vamos!"], note:"'Vamos!' signifie 'Allons-y!'. À l'oral, on dit aussi 'Bora!'."},
+  {fr:"Désolé / Pardon", pt:["Desculpe", "Desculpa"], note:"'Desculpe' est plus formel, 'Desculpa' est familier. On dit aussi 'Foi mal' entre amis."},
+  {fr:"Je veux aller à la plage.", pt:["Eu quero ir à praia"], note:"'Praia' = plage."},
+  {fr:"Je veux manger dans ce restaurant.", pt:["Eu quero comer neste restaurante"], note:"'Restaurante' se dit pareil."},
+  {fr:"Où est mon chien ?", pt:["Onde está meu cachorro?"], note:"'Cachorro' = chien au Brésil. À l'oral, on dit 'Cadê meu cachorro?'."}
+];
+
+// Generate number lessons
+for (let num of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,25,30,40,50,60,70,80,90,100]) {
+  MASTER_LESSONS.push({
+    fr: `${num}`,
+    pt: [NUMBERS_PT[num]],
+    note: `Le nombre ${num} en portugais brésilien se dit "${NUMBERS_PT[num]}".`
+  });
+}
+
+// ======================== QUIZ BANK ========================
+const QUIZ_BANK = MASTER_LESSONS.map(lesson => ({
+  fr: lesson.fr,
+  correct: lesson.pt.length === 1 ? lesson.pt[0] : lesson.pt,
+  wrong: getRandomWrongAnswers(lesson.pt[0]),
+  note: lesson.note
+}));
+
+function getRandomWrongAnswers(correctAnswer) {
+  const allPt = MASTER_LESSONS.map(l => l.pt[0]).filter(p => p !== correctAnswer);
+  const shuffled = [...allPt];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, 2);
+}
+
+function isAnswerCorrect(chosen, correct) {
+  if (Array.isArray(correct)) {
+    return correct.some(c => c.toLowerCase().trim() === chosen.toLowerCase().trim());
+  }
+  return chosen.toLowerCase().trim() === correct.toLowerCase().trim();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ======================== RENDER LESSONS ========================
+function renderLessons() {
+  const phrases = MASTER_LESSONS.slice(0, MASTER_LESSONS.length - 100);
+  const numbers = MASTER_LESSONS.slice(MASTER_LESSONS.length - 100);
+  
+  const phrasesHtml = phrases.map(lesson => `
+    <div class="lesson-item">
+      <div class="lesson-french">${escapeHtml(lesson.fr)}</div>
+      <div class="lesson-portuguese">${lesson.pt.map(p => escapeHtml(p)).join(" / ")}</div>
+      ${lesson.note ? `<div class="lesson-note">💡 ${escapeHtml(lesson.note)}</div>` : ''}
+    </div>
+  `).join('');
+  
+  const numbersHtml = numbers.map(lesson => `
+    <div class="number-item">
+      <div class="num">${escapeHtml(lesson.fr)}</div>
+      <div class="pt">${escapeHtml(lesson.pt[0])}</div>
+    </div>
+  `).join('');
+  
+  const notesHtml = phrases.filter(l => l.note).slice(0, 20).map(l => `
+    <div style="margin-bottom:10px;padding:8px;background:rgba(0,0,0,0.2);border-radius:8px">
+      <strong style="color:var(--gold)">${escapeHtml(l.fr)}</strong><br>
+      <span style="color:var(--teal3)">💡 ${escapeHtml(l.note)}</span>
+    </div>
+  `).join('');
+  
+  document.getElementById('phrasesLessonsList').innerHTML = phrasesHtml;
+  document.getElementById('numbersLessonsList').innerHTML = numbersHtml;
+  document.getElementById('notesList').innerHTML = notesHtml || "<span>Aucune note pour l'instant.</span>";
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+// ======================== QUIZ ENGINE ========================
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let wrongCount = 0;
+let answered = false;
+let quizHistory = [];
+let showingResults = false;
+let showingReview = false;
+
+const $ = id => document.getElementById(id);
+
+function loadNewQuestions() {
+  currentQuestions = shuffle(QUIZ_BANK).slice(0, 10);
+  currentIndex = 0;
+  score = 0;
+  wrongCount = 0;
+  quizHistory = [];
+  showingResults = false;
+  showingReview = false;
+  answered = false;
+  
+  $('progWrap').classList.remove('hidden');
+  $('quizWrap').classList.remove('hidden');
+  $('resultsWrap').classList.add('hidden');
+  $('reviewWrap').classList.add('hidden');
+  
+  renderCurrentQuestion();
+}
+
+function renderCurrentQuestion() {
+  answered = false;
+  const q = currentQuestions[currentIndex];
+  if (!q) return;
+  
+  const isNumber = !isNaN(parseInt(q.fr));
+  $('qNum').innerText = `Question ${String(currentIndex + 1).padStart(2, '0')}`;
+  $('qFrench').innerHTML = isNumber ? `🔢 Nombre: <strong style="font-size:28px;color:var(--gold)">${q.fr}</strong>` : q.fr;
+  $('qLabel').innerHTML = `Question ${currentIndex + 1} sur ${currentQuestions.length}`;
+  $('scoreLive').innerHTML = `✓ ${score} ✗ ${wrongCount}`;
+  $('progFill').style.width = `${((currentIndex) / currentQuestions.length) * 100}%`;
+  
+  const correctAnswers = Array.isArray(q.correct) ? q.correct : [q.correct];
+  const opts = shuffle([
+    { txt: correctAnswers[0], ok: true },
+    { txt: q.wrong[0], ok: false },
+    { txt: q.wrong[1], ok: false }
+  ]);
+  
+  const wrap = $('optsWrap');
+  wrap.innerHTML = '';
+  opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span>${String.fromCharCode(65 + idx)}</span><span>${opt.txt}</span>`;
+    btn.onclick = () => handleAnswer(opt.txt, correctAnswers.join(" / "), q.note);
+    wrap.appendChild(btn);
+  });
+  
+  $('fbBox').style.display = 'none';
+  $('fbBox').className = 'fb-box';
+  $('btnNext').classList.remove('show');
+}
+
+function handleAnswer(chosen, correctDisplay, note) {
+  if (answered) return;
+  answered = true;
+  
+  const q = currentQuestions[currentIndex];
+  const isCorrect = isAnswerCorrect(chosen, q.correct);
+  
+  quizHistory.push({
+    fr: q.fr,
+    chosen: chosen,
+    correct: correctDisplay,
+    ok: isCorrect,
+    note: note
+  });
+  
+  if (isCorrect) score++;
+  else wrongCount++;
+  
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(btn => {
+    btn.disabled = true;
+    const btnText = btn.querySelector('span:last-child').innerText;
+    if (btnText === chosen) {
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    if (isAnswerCorrect(btnText, q.correct) && btnText !== chosen) {
+      btn.classList.add('reveal-c');
+    }
+  });
+  
+  const fb = $('fbBox');
+  fb.style.display = 'block';
+  if (isCorrect) {
+    fb.className = 'fb-box correct';
+    fb.innerHTML = `<strong>✓ Correct !</strong><div class="fb-note">💡 ${note}</div>`;
+  } else {
+    fb.className = 'fb-box wrong';
+    fb.innerHTML = `<strong>✗ "${chosen}" n'est pas correct.</strong><div class="fb-note">✅ Réponses valides : ${correctDisplay}</div><div class="fb-note">💡 ${note}</div>`;
+  }
+  
+  $('scoreLive').innerHTML = `✓ ${score} ✗ ${wrongCount}`;
+  $('btnNext').classList.add('show');
+}
+
+function nextQuestion() {
+  if (currentIndex + 1 >= currentQuestions.length) {
+    showResults();
+  } else {
+    currentIndex++;
+    renderCurrentQuestion();
+  }
+}
+
+function showResults() {
+  showingResults = true;
+  showingReview = false;
+  $('progWrap').classList.add('hidden');
+  $('quizWrap').classList.add('hidden');
+  $('resultsWrap').classList.remove('hidden');
+  $('reviewWrap').classList.add('hidden');
+  
+  const correctCount = quizHistory.filter(h => h.ok).length;
+  const total = currentQuestions.length;
+  $('resScore').innerHTML = `${correctCount}<span>/${total}</span>`;
+  
+  let emoji = "", message = "";
+  if (correctCount === total) {
+    emoji = "🏆";
+    message = "Perfeito ! Vous maîtrisez le portugais brésilien ! 🌟";
+  } else if (correctCount >= 7) {
+    emoji = "🎉";
+    message = "Muito bem ! Excellent travail ! Continuez à pratiquer ! 💪";
+  } else {
+    emoji = "📖";
+    message = "Bom trabalho ! Révisez les leçons et réessayez ! 📚";
+  }
+  $('resEmoji').innerText = emoji;
+  $('resTitle').innerText = correctCount === total ? "Maîtrise !" : "Bon travail !";
+  $('resMsg').innerText = message;
+}
+
+function showReview() {
+  showingReview = true;
+  showingResults = false;
+  $('progWrap').classList.add('hidden');
+  $('quizWrap').classList.add('hidden');
+  $('resultsWrap').classList.add('hidden');
+  $('reviewWrap').classList.remove('hidden');
+  
+  const container = $('reviewList');
+  container.innerHTML = '';
+  quizHistory.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = `rev-item ${item.ok ? 'rv-ok' : 'rv-no'}`;
+    const isNumber = !isNaN(parseInt(item.fr));
+    div.innerHTML = `
+      <div style="font-size:10px;color:var(--teal3);font-weight:700">Q${idx + 1}</div>
+      <div style="font-weight:700;margin:4px 0">${isNumber ? `🔢 Nombre: ${item.fr}` : item.fr}</div>
+      <div style="margin:4px 0;${item.ok ? 'color:#86efac' : 'color:#fca5a5'}">${item.ok ? '✓' : '✗'} Votre réponse : ${item.chosen}</div>
+      ${!item.ok ? `<div style="color:#86efac;font-size:13px">✅ Réponses valides : ${item.correct}</div>` : ''}
+      <div style="font-size:11px;color:#aaa;font-style:italic;margin-top:5px">💡 ${item.note}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function newRound() {
+  loadNewQuestions();
+}
+
+function retakeQuiz() {
+  loadNewQuestions();
+}
+
+// ======================== ADD LESSON ========================
+function toggleAddPanel() {
+  $('addPanel').classList.toggle('open');
+}
+
+function addLesson() {
+  const fr = $('newFrench').value.trim();
+  let ptInput = $('newCorrect').value.trim();
+  const note = $('newNote').value.trim() || "Nouvelle leçon ajoutée !";
+  
+  if (!fr || !ptInput) {
+    alert("Veuillez remplir les champs français et portugais.");
+    return;
+  }
+  
+  let pt;
+  if (ptInput.includes('|')) {
+    pt = ptInput.split('|').map(s => s.trim());
+  } else {
+    pt = [ptInput];
+  }
+  
+  MASTER_LESSONS.push({ fr, pt, note });
+  QUIZ_BANK.push({
+    fr: fr,
+    correct: pt.length === 1 ? pt[0] : pt,
+    wrong: getRandomWrongAnswers(pt[0]),
+    note: note
+  });
+  
+  $('newFrench').value = '';
+  $('newCorrect').value = '';
+  $('newNote').value = '';
+  $('addPanel').classList.remove('open');
+  
+  renderLessons();
+  alert(`✅ Ajouté ! Maintenant ${MASTER_LESSONS.length} leçons.`);
+}
+
+// ======================== MODE SWITCHING ========================
+function setMode(mode) {
+  $('lessonsSection').classList.add('hidden');
+  $('quizSection').classList.add('hidden');
+  $('apiSection').classList.add('hidden');
+  
+  $('modeLessonsBtn').classList.remove('active');
+  $('modeQuizBtn').classList.remove('active');
+  $('modeApiBtn').classList.remove('active');
+  
+  if (mode === 'lessons') {
+    $('modeLessonsBtn').classList.add('active');
+    $('lessonsSection').classList.remove('hidden');
+    renderLessons();
+  } else if (mode === 'quiz') {
+    $('modeQuizBtn').classList.add('active');
+    $('quizSection').classList.remove('hidden');
+    if (showingResults) showResults();
+    else if (showingReview) showReview();
+    else {
+      if (currentQuestions.length === 0) loadNewQuestions();
+      else {
+        $('progWrap').classList.remove('hidden');
+        $('quizWrap').classList.remove('hidden');
+        renderCurrentQuestion();
+      }
+    }
+  } else {
+    $('modeApiBtn').classList.add('active');
+    $('apiSection').classList.remove('hidden');
+  }
+}
+
+// ======================== TRANSLATION WITH SMOOTH SLIDE ANIMATION ========================
+const SIMPLE_DICT = {
+  "je veux aller à la plage": "Eu quero ir à praia",
+  "je veux manger dans ce restaurant": "Eu quero comer neste restaurante",
+  "où est mon chien": "Onde está meu cachorro?",
+  "où sont les toilettes": "Onde fica o banheiro?",
+  "je m'appelle": "Meu nome é",
+  "comment ça va": "Como você está?",
+  "merci": "Obrigado",
+  "bonjour": "Bom dia",
+  "je t'aime": "Eu te amo",
+  "j'ai faim": "Estou com fome",
+  "tu me manques": "Estou com saudade de você",
+  "où es-tu": "Onde você está?",
+  "je suis content": "Estou feliz",
+  "je suis fatigué": "Estou cansado",
+  "on y va": "Vamos!",
+  "désolé": "Desculpe"
+};
+
+function animateTranslationResult(newText, isError = false) {
+  const container = document.getElementById('apiResultContainer');
+  const oldDiv = document.getElementById('apiResultText');
+  
+  if (oldDiv) {
+    oldDiv.style.animation = 'slideDownFade 0.3s ease-out forwards';
+    setTimeout(() => {
+      const newDiv = document.createElement('div');
+      newDiv.id = 'apiResultText';
+      if (isError) {
+        newDiv.innerHTML = `<span style="color:#fca5a5">${newText}</span>`;
+        newDiv.style.color = '#fca5a5';
+      } else {
+        newDiv.innerHTML = newText;
+        newDiv.style.color = 'white';
+      }
+      newDiv.style.animation = 'slideUpFade 0.4s ease-out forwards';
+      newDiv.style.opacity = '0';
+      newDiv.style.transform = 'translateY(20px)';
+      container.innerHTML = '';
+      container.appendChild(newDiv);
+    }, 300);
+  } else {
+    const newDiv = document.createElement('div');
+    newDiv.id = 'apiResultText';
+    if (isError) {
+      newDiv.innerHTML = `<span style="color:#fca5a5">${newText}</span>`;
+    } else {
+      newDiv.innerHTML = newText;
+    }
+    container.innerHTML = '';
+    container.appendChild(newDiv);
+  }
+}
+
+function setTranslationLoading() {
+  const container = document.getElementById('apiResultContainer');
+  const loadingDiv = document.createElement('div');
+  loadingDiv.id = 'apiResultText';
+  loadingDiv.className = 'loading-text';
+  loadingDiv.innerHTML = 'Traduction en cours...';
+  loadingDiv.style.animation = 'slideUpFade 0.3s ease-out forwards';
+  container.innerHTML = '';
+  container.appendChild(loadingDiv);
+}
+
+async function doTranslate() {
+  const text = document.getElementById('apiInputText').value.trim();
+  const from = document.getElementById('apiFromLang').value;
+  const to = document.getElementById('apiToLang').value;
+  
+  if (!text) {
+    animateTranslationResult("Veuillez entrer du texte à traduire.", true);
+    return;
+  }
+  
+  if (from === to) {
+    animateTranslationResult(text);
+    return;
+  }
+  
+  setTranslationLoading();
+  
+  // Try simple dictionary first for common phrases
+  const lowerText = text.toLowerCase();
+  if (from === 'fr' && to === 'pt') {
+    for (let [key, value] of Object.entries(SIMPLE_DICT)) {
+      if (lowerText.includes(key)) {
+        setTimeout(() => animateTranslationResult(value), 100);
+        return;
+      }
+    }
+  }
+  
+  if (from === 'pt' && to === 'fr') {
+    for (let [key, value] of Object.entries(SIMPLE_DICT)) {
+      if (lowerText.includes(value.toLowerCase())) {
+        setTimeout(() => animateTranslationResult(key), 100);
+        return;
+      }
+    }
+  }
+  
+  // Use MyMemory API
+  try {
+    const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+    let translation = data.responseData?.translatedText || text;
+    translation = translation.replace(/\[[^\]]*\]/g, '').trim();
+    animateTranslationResult(translation);
+  } catch (err) {
+    animateTranslationResult("Erreur de traduction. Veuillez réessayer.", true);
+  }
+}
+
+// ======================== EVENT LISTENERS ========================
+document.getElementById('modeLessonsBtn').addEventListener('click', () => setMode('lessons'));
+document.getElementById('modeQuizBtn').addEventListener('click', () => setMode('quiz'));
+document.getElementById('modeApiBtn').addEventListener('click', () => setMode('api'));
+document.getElementById('btnNext').addEventListener('click', nextQuestion);
+document.getElementById('reviewBtn').addEventListener('click', showReview);
+document.getElementById('moreQuestionsBtn').addEventListener('click', newRound);
+document.getElementById('retakeBtn').addEventListener('click', retakeQuiz);
+document.getElementById('backToResultsBtn').addEventListener('click', showResults);
+document.getElementById('moreFromReviewBtn').addEventListener('click', newRound);
+document.getElementById('addToggleBtn').addEventListener('click', toggleAddPanel);
+document.getElementById('addLessonBtn').addEventListener('click', addLesson);
+document.getElementById('apiTranslateBtn').addEventListener('click', doTranslate);
+document.getElementById('apiSwapBtn').addEventListener('click', () => {
+  const from = document.getElementById('apiFromLang');
+  const to = document.getElementById('apiToLang');
+  [from.value, to.value] = [to.value, from.value];
+});
+document.getElementById('apiInputText').addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'Enter') doTranslate();
+});
+
+// ======================== INITIALIZE ========================
+renderLessons();
+loadNewQuestions();
+</script>
+</body>
+</html>
